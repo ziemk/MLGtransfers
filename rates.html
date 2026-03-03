@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="rates.page_title">Malaga Airport Taxi Rates 2026 - MLGtransfers.com</title>
+    <meta name="description" content="Official fixed prices from Malaga Airport to all Costa del Sol destinations. No hidden costs. Pay on arrival.">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mlgtransfers.com/rates.html">
+    <meta property="og:title" content="Malaga Airport Taxi Rates 2026">
+    <meta property="og:description" content="Official fixed prices from Malaga Airport to all Costa del Sol destinations.">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://mlgtransfers.com/rates.html">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Page spécifique aux tarifs */
+        .rates-hero {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 100px 20px 60px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .rates-hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .rates-hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .rates-section {
+            padding: 60px 20px;
+            background: #f8f9fa;
+        }
+        
+        .rates-section .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .intro-text {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border-left: 4px solid #1a73e8;
+        }
+        
+        .intro-text h2 {
+            font-size: 28px;
+            color: #202124;
+            margin-bottom: 20px;
+        }
+        
+        .intro-text p {
+            color: #5f6368;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+        
+        .rates-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        .rates-table th {
+            background: #1a73e8;
+            color: white;
+            padding: 18px 15px;
+            font-weight: 600;
+            font-size: 16px;
+            text-align: left;
+        }
+        
+        .rates-table th:first-child {
+            border-radius: 16px 0 0 0;
+        }
+        
+        .rates-table th:last-child {
+            border-radius: 0 16px 0 0;
+        }
+        
+        .rates-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f3f4;
+            color: #3c4043;
+        }
+        
+        .rates-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .rates-table td:first-child {
+            font-weight: 600;
+            color: #202124;
+        }
+        
+        .book-btn-table {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 14px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .book-btn-table:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26,115,232,0.3);
+        }
+        
+        .table-note {
+            background: #e8f0fe;
+            padding: 20px;
+            border-radius: 12px;
+            color: #1a73e8;
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+        
+        .comparison-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .comparison-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .comparison-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #202124;
+        }
+        
+        .comparison-price {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a73e8;
+            margin-bottom: 20px;
+        }
+        
+        .comparison-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .comparison-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f3f4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .comparison-features li i {
+            width: 20px;
+        }
+        
+        .comparison-features .fa-check {
+            color: #34a853;
+        }
+        
+        .comparison-features .fa-times {
+            color: #ea4335;
+        }
+        
+        .featured-badge {
+            background: #fbbc04;
+            color: #202124;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .why-choose-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .why-choose-item i {
+            font-size: 40px;
+            color: #1a73e8;
+            margin-bottom: 15px;
+        }
+        
+        .why-choose-item h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #202124;
+        }
+        
+        .why-choose-item p {
+            color: #5f6368;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 16px;
+            margin: 40px 0;
+        }
+        
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            background: #fbbc04;
+            color: #202124;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .rates-hero h1 {
+                font-size: 32px;
+            }
+            
+            .rates-hero p {
+                font-size: 16px;
+            }
+            
+            .intro-text {
+                padding: 25px;
+            }
+            
+            .intro-text h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html#home" class="logo-link" style="text-decoration: none; display: inline-block;">
+                <div class="logo">
+                    <img src="Logo.png" alt="MLGtransfers.com Logo" class="logo-img">
+                </div>
+            </a>
+            
+            <nav class="main-nav">
+                <a href="index.html#home" data-i18n="menu.home">Home</a>
+                <a href="index.html#services" data-i18n="menu.services">Services</a>
+                <a href="rates.html" data-i18n="menu.rates">Rates</a>
+                <a href="index.html#reviews" data-i18n="menu.reviews">Reviews</a>
+                <a href="index.html#contact" data-i18n="menu.contact">Contact</a>
+                
+                <div class="language-selector">
+                    <select id="languageSelect">
+                        <option value="en">🇬🇧 English</option>
+                        <option value="fr">🇫🇷 Français</option>
+                        <option value="es">🇪🇸 Español</option>
+                        <option value="ar">🇸🇦 العربية</option>
+                    </select>
+                </div>
+                
+                <a href="index.html#reservation" id="btnBook" class="btn-book" data-i18n="menu.book">
+                    Book Now
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- RATES HERO -->
+    <section class="rates-hero">
+        <div class="container">
+            <h1 data-i18n="rates.hero.title">Malaga Airport Taxi Rates 2026</h1>
+            <p data-i18n="rates.hero.subtitle">Official fixed prices. No hidden costs. Pay on arrival.</p>
+        </div>
+    </section>
+
+    <!-- RATES TABLE SECTION -->
+    <section class="rates-section">
+        <div class="container">
+            <div class="intro-text">
+                <h2 data-i18n="rates.intro.title">Official Taxi Price List (AGP)</h2>
+                <p data-i18n="rates.intro.p1">Welcome to the most transparent taxi rate guide for the Costa del Sol. At MLGtransfers.com , we believe in fair, fixed pricing. The price you see in the table below is the final price you pay to your driver.</p>
+                <p data-i18n="rates.intro.p2">Why book with us? Unlike metered airport taxis that charge for waiting time and traffic delays, our rates are 100% fixed. We include meet & greet, luggage assistance, and child seats free of charge. Compare our rates below.</p>
+            </div>
+            
+            <div class="table-container">
+                <table class="rates-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="rates.table.destination">Destination</th>
+                            <th data-i18n="rates.table.sedan">Sedan 1-4 pax</th>
+                            <th data-i18n="rates.table.van">Van 5-8 pax </th>
+                            <th data-i18n="rates.table.book">Book</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Marbella</td><td>€78</td><td>€113</td><td><a href="index.html?destination=marbella&price=78" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Estepona</td><td>€97</td><td>€142</td><td><a href="index.html?destination=estepona&price=97" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Nerja</td><td>€87</td><td>€115</td><td><a href="index.html?destination=nerja&price=87" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Málaga City</td><td>€43</td><td>€57</td><td><a href="index.html?destination=malaga-centro&price=43" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Málaga Train Station</td><td>€43</td><td>€57</td><td><a href="index.html?destination=estacion-tren-malaga&price=43" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Malaga Center</td><td>€43</td><td>€57</td><td><a href="index.html?destination=malaga-centro&price=43" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Torremolinos</td><td>€43</td><td>€57</td><td><a href="index.html?destination=torremolinos&price=43" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Benalmádena</td><td>€48</td><td>€64</td><td><a href="index.html?destination=benalmadena&price=48" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Fuengirola</td><td>€53</td><td>€71</td><td><a href="index.html?destination=fuengirola&price=53" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Mijas Costa</td><td>€58</td><td>€78</td><td><a href="index.html?destination=mijas-costa&price=58" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Mijas Pueblo</td><td>€58</td><td>€78</td><td><a href="index.html?destination=mijas-pueblo&price=58" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Rincón de la Victoria</td><td>€58</td><td>€78</td><td><a href="index.html?destination=rincon-de-la-victoria&price=58" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Calahonda</td><td>€63</td><td>€85</td><td><a href="index.html?destination=calahonda&price=63" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Torre del Mar</td><td>€68</td><td>€92</td><td><a href="index.html?destination=torre-mar&price=68" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Elviria</td><td>€68</td><td>€92</td><td><a href="index.html?destination=elviria&price=68" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Torrox</td><td>€78</td><td>€106</td><td><a href="index.html?destination=torrox&price=78" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Puerto Banús</td><td>€83</td><td>€121</td><td><a href="index.html?destination=puerto-banus&price=83" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>San Pedro Alcántara</td><td>€83</td><td>€121</td><td><a href="index.html?destination=san-pedro-alcantara&price=83" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Benahavís</td><td>€93</td><td>€134</td><td><a href="index.html?destination=benahavis&price=93" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Manilva</td><td>€117</td><td>€143</td><td><a href="index.html?destination=manilva&price=117" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Sabinillas</td><td>€117</td><td>€143</td><td><a href="index.html?destination=sabinillas&price=117" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Puerto de la Duquesa</td><td>€117</td><td>€143</td><td><a href="index.html?destination=puerto-duquesa&price=117" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Casares</td><td>€107</td><td>€142</td><td><a href="index.html?destination=casares&price=107" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Sotogrande</td><td>€128</td><td>€176</td><td><a href="index.html?destination=sotogrande&price=128" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>La Alcaidesa</td><td>€138</td><td>€185</td><td><a href="index.html?destination=la-alcaidesa&price=138" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Gibraltar</td><td>€147</td><td>€197</td><td><a href="index.html?destination=gibraltar&price=147" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Almuñécar</td><td>€103</td><td>€151</td><td><a href="index.html?destination=almunecar&price=103" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Motril</td><td>€122</td><td>€179</td><td><a href="index.html?destination=motril&price=122" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Ronda</td><td>€122</td><td>€168</td><td><a href="index.html?destination=ronda&price=122" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Granada</td><td>€168</td><td>€248</td><td><a href="index.html?destination=granada&price=168" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Córdoba</td><td>€188</td><td>€278</td><td><a href="index.html?destination=cordoba&price=188" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Sevilla</td><td>€247</td><td>€367</td><td><a href="index.html?destination=sevilla&price=247" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Tarifa</td><td>€188</td><td>€278</td><td><a href="index.html?destination=tarifa&price=188" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Cádiz</td><td>€248</td><td>€343</td><td><a href="index.html?destination=cadiz&price=248" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Jerez de la Frontera</td><td>€228</td><td>€316</td><td><a href="index.html?destination=jerez&price=228" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Almería</td><td>€268</td><td>€398</td><td><a href="index.html?destination=almeria&price=268" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Nueva Andalucía</td><td>€88</td><td>€117</td><td><a href="index.html?destination=nueva-andalucia&price=88" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                        <tr><td>Sierra Nevada</td><td>€248</td><td>€344</td><td><a href="index.html?destination=sierra-nevada&price=248" class="book-btn-table" data-i18n="rates.table.book_btn">Book</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="table-note">
+                <i class="fas fa-info-circle"></i> <span data-i18n="rates.table.note">Note: Prices are one-way from or to Malaga Airport. Round trip is double. VAT included. For transfers from the train station or Malaga center, </span><a href="index.html#contact" style="color: #1a73e8; font-weight: 600;" data-i18n="rates.table.contact">contact us</a>.
+            </div>
+            
+            <!-- COMPARAISON AVEC UBER/TAXI -->
+            <h2 style="text-align: center; margin: 60px 0 30px; font-size: 32px;" data-i18n="rates.comparison.title">Why Choose MLGtransfers?</h2>
+            
+            <div class="comparison-section">
+                <div class="comparison-card">
+                    <div class="featured-badge" data-i18n="rates.comparison.best_value">BEST VALUE</div>
+                    <h3 data-i18n="rates.comparison.mlg">MLGtransfers</h3>
+                    <div class="comparison-price" data-i18n="rates.comparison.mlg_price">From €43</div>
+                    <ul class="comparison-features">
+                        <li><i class="fas fa-check" style="color: #34a853;"></i> <span data-i18n="rates.comparison.fixed_price">Fixed price</span></li>
+                        <li><i class="fas fa-check" style="color: #34a853;"></i> <span data-i18n="rates.comparison.meet_greet">Meet & Greet included</span></li>
+                        <li><i class="fas fa-check" style="color: #34a853;"></i> <span data-i18n="rates.comparison.child_seats">Child seats free</span></li>
+                        <li><i class="fas fa-check" style="color: #34a853;"></i> <span data-i18n="rates.comparison.flight_tracking">Flight tracking</span></li>
+                        <li><i class="fas fa-check" style="color: #34a853;"></i> <span data-i18n="rates.comparison.waiting">30 min free waiting</span></li>
+                        <li><i class="fas fa-check" style="color: #34a853;"></i> <span data-i18n="rates.comparison.cancellation">Free cancellation</span></li>
+                    </ul>
+                    <a href="index.html#reservation" class="book-btn-table" style="width: 100%; text-align: center; padding: 12px;" data-i18n="rates.comparison.book_now">Book Fixed Price Now</a>
+                </div>
+                
+                <div class="comparison-card">
+                    <h3 data-i18n="rates.comparison.uber">Uber</h3>
+                    <div class="comparison-price" data-i18n="rates.comparison.uber_price">€50-90</div>
+                    <ul class="comparison-features">
+                        <li><i class="fas fa-exclamation-triangle" style="color: #fbbc04;"></i> <span data-i18n="rates.comparison.dynamic_pricing">Dynamic pricing</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.no_meet_greet">No meet & greet</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.child_seats_extra">Child seats extra</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.no_flight_tracking">No flight tracking</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.waiting_charged">Waiting time charged</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.cancellation_fees">Cancellation fees</span></li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-card">
+                    <h3 data-i18n="rates.comparison.regular_taxi">Regular Taxi</h3>
+                    <div class="comparison-price" data-i18n="rates.comparison.taxi_price">€80-120</div>
+                    <ul class="comparison-features">
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.meter">Meter (unpredictable)</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.queue">Queue at airport</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.child_seats_extra2">Child seats extra</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.no_flight_tracking2">No flight tracking</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.waiting_charged2">Waiting time charged</span></li>
+                        <li><i class="fas fa-times" style="color: #ea4335;"></i> <span data-i18n="rates.comparison.no_booking">No booking possible</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- POURQUOI NOUS CHOISIR -->
+            <div class="why-choose-grid">
+                <div class="why-choose-item">
+                    <i class="fas fa-euro-sign"></i>
+                    <h4 data-i18n="rates.why.fixed_rates">Fixed Rates, No Hidden Costs</h4>
+                    <p data-i18n="rates.why.fixed_rates_desc">The price you see is the price you pay. No taximeter surprises.</p>
+                </div>
+                <div class="why-choose-item">
+                    <i class="fas fa-handshake"></i>
+                    <h4 data-i18n="rates.why.meet_greet">Free Meet & Greet</h4>
+                    <p data-i18n="rates.why.meet_greet_desc">Our driver waits for you inside the arrivals hall with a name sign.</p>
+                </div>
+                <div class="why-choose-item">
+                    <i class="fas fa-child"></i>
+                    <h4 data-i18n="rates.why.all_inclusive">All-Inclusive Pricing</h4>
+                    <p data-i18n="rates.why.all_inclusive_desc">Luggage and child seats are included free of charge. No extra fees for nights or weekends.</p>
+                </div>
+                <div class="why-choose-item">
+                    <i class="fas fa-credit-card"></i>
+                    <h4 data-i18n="rates.why.pay_on_arrival">Pay on Arrival</h4>
+                    <p data-i18n="rates.why.pay_on_arrival_desc">Book online now, pay your driver later. Cash or card accepted.</p>
+                </div>
+            </div>
+            
+            <!-- CTA FINAL -->
+            <div class="cta-section">
+                <h2 data-i18n="rates.cta.title">Ready to Book Your Transfer?</h2>
+                <p data-i18n="rates.cta.subtitle">Experience premium service at official fixed rates. Book now and travel stress-free!</p>
+                <a href="index.html#reservation" class="cta-button" data-i18n="rates.cta.button">Book Your Taxi Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="Logo.png" alt="MLGtransfers.com">
+                        <div class="footer-logo-text">
+                            <p data-i18n="footer.tagline">Premium Taxi Service Since 2019</p>
+                        </div>
+                    </div>
+                    <p data-i18n="footer.description">
+                        Luxury vehicles · Fixed prices · Professional drivers · 24/7 service
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 data-i18n="footer.quick_links">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home" data-i18n="menu.home">Home</a></li>
+                        <li><a href="index.html#services" data-i18n="menu.services">Services</a></li>
+                        <li><a href="rates.html" data-i18n="menu.rates">Rates</a></li>
+                        <li><a href="index.html#reviews" data-i18n="menu.reviews">Reviews</a></li>
+                        <li><a href="index.html#contact" data-i18n="menu.contact">Contact</a></li>
+                        <li><a href="index.html#reservation" data-i18n="menu.book">Book Now</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-services">
+                    <h4 data-i18n="footer.our_services">Our Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" data-i18n="services.airport">Airport Transfers</a></li>
+                        <li><a href="#" data-i18n="services.hotel">Hotel Transfers</a></li>
+                        <li><a href="#" data-i18n="services.business">Business Travel</a></li>
+                        <li><a href="#" data-i18n="services.tour">Tourist Excursions</a></li>
+                        <li><a href="#" data-i18n="footer.corporate">Corporate Accounts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4 data-i18n="footer.contact_info">Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. del Comandante García Morato, s/n, Churriana, 29004, Málaga, Spain</p>
+                    <p><i class="fas fa-phone"></i> +34 635 594 781</p>
+                    <p><i class="fab fa-whatsapp"></i> +34 635 594 781 (WhatsApp)</p>
+                    <p><i class="fas fa-envelope"></i> info@mlgtransfers.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">
+                    © 2024 MLGtransfers.com. All rights reserved.
+                </p>
+                <p>
+                    <a href="#" data-i18n="footer.privacy">Privacy Policy</a> · 
+                    <a href="#" data-i18n="footer.terms">Terms & Conditions</a> · 
+                    <a href="#" data-i18n="footer.cookies">Cookies</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

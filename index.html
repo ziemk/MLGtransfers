@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLGtransfers.com | Premium Airport Taxi Service</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER -->
+<header class="header">
+    <div class="container">
+        <a href="#home" class="logo-link" style="text-decoration: none; display: inline-block;">
+            <div class="logo">
+                <img src="Logo.png" alt="MLGtransfers.com Logo" class="logo-img">
+            </div>
+        </a>
+        
+        <nav class="main-nav">
+            <a href="#home" data-i18n="menu.home">Home</a>
+            <a href="#services" data-i18n="menu.services">Services</a>
+             <a href="rates.html" data-i18n="menu.rates">Rates</a> 
+            <a href="#reviews" data-i18n="menu.reviews">Reviews</a>
+            <a href="#contact" data-i18n="menu.contact">Contact</a>
+            
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="ar">🇸🇦 العربية</option>
+                </select>
+            </div>
+            
+            <a href="#reservation" id="btnBook" class="btn-book" data-i18n="menu.book">
+                Book Now
+            </a>
+        </nav>
+    </div>
+</header>
+    
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 data-i18n="hero.title">Premium Airport Transfers in Costa del Sol</h1>
+            <p data-i18n="hero.subtitle">
+                Fixed prices · Luxury vehicles · Professional drivers · 24/7 service
+            </p>
+            
+            <div class="hero-badges">
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Fixed Price Guarantee</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-clock"></i>
+                    <span>24/7 Service</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-car"></i>
+                    <span>Luxury Vehicles</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-star"></i>
+                    <span>Rated 5/5</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK BOOKING FORM -->
+    <section class="booking-box" id="reservation">
+        <div class="container">
+            <h2 data-i18n="booking.title">Book Your Transfer</h2>
+            
+            <form id="quickForm">
+                <div class="grid">
+                    <!-- Origin with autocomplete -->
+                    <div class="form-group">
+                        <label for="from" data-i18n="booking.origin">Pick-up Location</label>
+                        <div class="autocomplete-container">
+                            <input type="text" id="from" class="form-control" 
+                                   placeholder="Type city or airport..." 
+                                   data-i18n-placeholder="booking.origin_placeholder" required>
+                            <div id="autocomplete-from" class="autocomplete-dropdown"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Destination with autocomplete -->
+                    <div class="form-group">
+                        <label for="to" data-i18n="booking.destination">Drop-off Location</label>
+                        <div class="autocomplete-container">
+                            <input type="text" id="to" class="form-control" 
+                                   placeholder="Type city or airport..." 
+                                   data-i18n-placeholder="booking.destination_placeholder" required>
+                            <div id="autocomplete-to" class="autocomplete-dropdown"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Passengers -->
+                    <div class="form-group">
+                        <label for="passengers" data-i18n="booking.passengers">Passengers</label>
+                        <input type="number" id="passengers" class="form-control" 
+                               min="1" max="8" value="1" required>
+                    </div>
+                    
+                    <!-- Trip Type -->
+                    <div class="form-group">
+                        <label for="tripType" data-i18n="booking.trip_type">Trip Type</label>
+                        <select id="tripType" class="form-control">
+                            <option value="oneway" data-i18n="booking.oneway">One Way</option>
+                            <option value="round" data-i18n="booking.round">Round Trip</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Date -->
+                    <div class="form-group">
+                        <label for="date" data-i18n="booking.date">Pick-up Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    
+                    <!-- Time -->
+                    <div class="form-group">
+                        <label for="time" data-i18n="booking.time">Pick-up Time</label>
+                        <input type="time" id="time" class="form-control" required>
+                    </div>
+                </div>
+                
+                <!-- ===================== ESTIMATED PRICE DISPLAY (CORRIGÉ) ===================== -->
+                <div class="price-estimate-row">
+                    <span class="price-label" data-i18n="booking.estimated_price">Estimated Price (VAT included)</span>
+                    <span class="price-value" id="estimatedPriceDisplay">0.00 €</span>
+                </div>
+                
+                <button type="submit" class="btn-primary" data-i18n="booking.button">
+                    <i class="fas fa-calendar-check"></i> Check Availability & Price
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- DETAILED BOOKING FORM -->
+    <section id="bookingDetails" class="booking-details container hidden">
+        <h3 data-i18n="details.title">Complete Your Booking</h3>
+        
+        <!-- Booking Summary -->
+        <div class="summary">
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="summary-label" data-i18n="details.from">From</span>
+                    <span class="summary-value" id="sFrom">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label" data-i18n="details.to">To</span>
+                    <span class="summary-value" id="sTo">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label" data-i18n="details.passengers">Passengers</span>
+                    <span class="summary-value" id="sPassengers">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label" data-i18n="details.trip_type">Trip Type</span>
+                    <span class="summary-value" id="sTrip">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label" data-i18n="details.date">Date</span>
+                    <span class="summary-value" id="sDate">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label" data-i18n="details.time">Time</span>
+                    <span class="summary-value" id="sTime">-</span>
+                </div>
+            </div>
+            
+            <div class="price-box">
+                <span data-i18n="details.estimated_price">Estimated Price (VAT included)</span>
+                <strong><span id="price">0</span> €</strong>
+            </div>
+        </div>
+        
+        <!-- Detailed Form -->
+        <form class="details-form" id="detailsForm">
+            <div class="form-group">
+                <label for="clientName" data-i18n="form.full_name">Full Name *</label>
+                <input type="text" id="clientName" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="clientEmail" data-i18n="form.email">Email Address *</label>
+                <input type="email" id="clientEmail" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="clientPhone" data-i18n="form.phone">Phone Number *</label>
+                <input type="tel" id="clientPhone" class="form-control" required>
+            </div>
+            
+            <!-- NEW: Departure Address -->
+            <div class="form-group">
+                <label for="departureAddress" data-i18n="form.departure_address">Departure Address *</label>
+                <input type="text" id="departureAddress" class="form-control" 
+                       placeholder="Street, number, apartment..." required>
+            </div>
+            
+            <div class="form-group">
+                <label for="address" data-i18n="form.destination_address">Destination Address</label>
+                <input type="text" id="address" class="form-control" 
+                       placeholder="Street, number, apartment... (optional)">
+            </div>
+            
+            <div class="form-group">
+                <label for="flight" data-i18n="form.flight">Flight Number</label>
+                <input type="text" id="flight" class="form-control" 
+                       placeholder="e.g., FR1234 (optional)">
+            </div>
+            
+            <div class="form-group">
+                <label for="childSeat" data-i18n="form.child_seat">Child Seat Required?</label>
+                <select id="childSeat" class="form-control">
+                    <option value="No" data-i18n="form.no">No</option>
+                    <option value="Yes" data-i18n="form.yes">Yes</option>
+                    <option value="Infant" data-i18n="form.infant">Infant Seat</option>
+                    <option value="Booster" data-i18n="form.booster">Booster Seat</option>
+                </select>
+            </div>
+            
+            <div class="form-group full-width">
+                <label for="message" data-i18n="form.special_requests">Special Requests</label>
+                <textarea id="message" class="form-control" 
+                          placeholder="Any special requirements... (optional)"></textarea>
+            </div>
+            
+            <div class="checkbox full-width">
+                <input type="checkbox" id="privacyPolicy" required>
+                <label for="privacyPolicy">
+                    <span data-i18n="form.accept_privacy">I accept the </span>
+                    <a href="#" data-i18n="form.privacy_policy">Privacy Policy</a>
+                    <span data-i18n="form.and"> and </span>
+                    <a href="#" data-i18n="form.terms">Terms & Conditions</a>
+                </label>
+            </div>
+            
+            <button type="submit" class="btn-primary" data-i18n="form.confirm_booking">
+                <i class="fas fa-lock"></i> Confirm Booking
+            </button>
+        </form>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 data-i18n="services.title">Our Premium Services</h2>
+            <p class="subtitle" data-i18n="services.subtitle">Professional transfer services for all your needs</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-plane"></i>
+                    <h3 data-i18n="services.airport">Airport Transfers</h3>
+                    <p data-i18n="services.airport_desc">Timely pickups from all major airports in Andalusia.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-hotel"></i>
+                    <h3 data-i18n="services.hotel">Hotel Transfers</h3>
+                    <p data-i18n="services.hotel_desc">Direct transfers to/from your accommodation.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3 data-i18n="services.business">Business Travel</h3>
+                    <p data-i18n="services.business_desc">Professional service for corporate clients.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-suitcase-rolling"></i>
+                    <h3 data-i18n="services.tour">Tourist Excursions</h3>
+                    <p data-i18n="services.tour_desc">Explore Costa del Sol with our guided tours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="reviews-section" id="reviews">
+    <div class="container">
+        <div class="reviews-header">
+            <div class="rating-badge">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <span data-i18n="reviews.rating">5.0 · 247 Reviews</span>
+            </div>
+            <h2 data-i18n="reviews.title">What Our Customers Say</h2>
+            <p class="subtitle" data-i18n="reviews.subtitle">Trusted by thousands of travelers</p>
+        </div>
+        
+        <div class="slider" id="slider">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <div class="review-box">
+                    <div class="review-header">
+                        <div class="review-avatar">SM</div>
+                        <div class="review-info">
+                            <h4 data-i18n="reviews.review1.name">Sophie Martin</h4>
+                            <span class="review-rating">★★★★★</span>
+                            <span class="review-date" data-i18n="reviews.review1.date">2 days ago</span>
+                        </div>
+                    </div>
+                    <div class="review-text" data-i18n="reviews.review1.text">
+                        "Exceptional service! Driver was early, professional, and the car was spotless."
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="review-box">
+                    <div class="review-header">
+                        <div class="review-avatar">KB</div>
+                        <div class="review-info">
+                            <h4 data-i18n="reviews.review2.name">Karim Benali</h4>
+                            <span class="review-rating">★★★★★</span>
+                            <span class="review-date" data-i18n="reviews.review2.date">1 week ago</span>
+                        </div>
+                    </div>
+                    <div class="review-text" data-i18n="reviews.review2.text">
+                        "Fixed price respected, no hidden fees. Clean and comfortable vehicle."
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide">
+                <div class="review-box">
+                    <div class="review-header">
+                        <div class="review-avatar">LD</div>
+                        <div class="review-info">
+                            <h4 data-i18n="reviews.review3.name">Laura Dubois</h4>
+                            <span class="review-rating">★★★★★</span>
+                            <span class="review-date" data-i18n="reviews.review3.date">2 weeks ago</span>
+                        </div>
+                    </div>
+                    <div class="review-text" data-i18n="reviews.review3.text">
+                        "Quick booking process, courteous driver, stress-free arrival at the airport."
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="slide">
+                <div class="review-box">
+                    <div class="review-header">
+                        <div class="review-avatar">AR</div>
+                        <div class="review-info">
+                            <h4>Antoine R.</h4>
+                            <span class="review-rating">★★★★★</span>
+                            <span class="review-date">3 weeks ago</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "VIP service, luxury vehicle and perfect driving. Thank you Marbella Transfers."
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 5 -->
+            <div class="slide">
+                <div class="review-box">
+                    <div class="review-header">
+                        <div class="review-avatar">NL</div>
+                        <div class="review-info">
+                            <h4>Nadia L.</h4>
+                            <span class="review-rating">★★★★★</span>
+                            <span class="review-date">1 month ago</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "Very good WhatsApp contact, driver always on time."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+   
+<!-- =====================
+     TOP DESTINATIONS SECTION (5 destinations vedettes)
+===================== -->
+<section class="top-destinations-section" id="top-destinations">
+    <div class="container">
+        <div class="section-header">
+            <h2 data-i18n="destinations.title">Top Destinations from Malaga Airport</h2>
+            <p class="section-subtitle" data-i18n="destinations.subtitle">Fixed prices • Free cancellation • Pay on arrival</p>
+        </div>
+        
+        <div class="destinations-grid">
+            <!-- Destination 1: Marbella -->
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="/images/marbella.jpg" alt="Marbella" loading="lazy">
+                    <div class="destination-price-badge">€78</div>
+                </div>
+                <div class="destination-content">
+                    <h3 data-i18n="destinations.marbella">Marbella</h3>
+                    <p class="destination-route">Malaga Airport → Marbella</p>
+                    <p class="destination-time"><i class="far fa-clock"></i> 45-50 min</p>
+                    <div class="destination-price-row">
+                        <span class="destination-price">€78</span>
+                        <span class="destination-price-note">Sedan (1-4 pax)</span>
+                    </div>
+                    <a href="#reservation" class="destination-book-btn" onclick="prefillDestination('Marbella', 78)">Book Now →</a>
+                </div>
+            </div>
+            
+            <!-- Destination 2: Estepona -->
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="/images/estepona.jpg" alt="Estepona" loading="lazy">
+                    <div class="destination-price-badge">€97</div>
+                </div>
+                <div class="destination-content">
+                    <h3 data-i18n="destinations.estepona">Estepona</h3>
+                    <p class="destination-route">Malaga Airport → Estepona</p>
+                    <p class="destination-time"><i class="far fa-clock"></i> 60-70 min</p>
+                    <div class="destination-price-row">
+                        <span class="destination-price">€97</span>
+                        <span class="destination-price-note">Sedan (1-4 pax)</span>
+                    </div>
+                    <a href="#reservation" class="destination-book-btn" onclick="prefillDestination('Estepona', 97)">Book Now →</a>
+                </div>
+            </div>
+            
+            <!-- Destination 3: Fuengirola -->
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="/images/fuengirola.jpg" alt="Fuengirola" loading="lazy">
+                    <div class="destination-price-badge">€53</div>
+                </div>
+                <div class="destination-content">
+                    <h3 data-i18n="destinations.fuengirola">Fuengirola</h3>
+                    <p class="destination-route">Malaga Airport → Fuengirola</p>
+                    <p class="destination-time"><i class="far fa-clock"></i> 25-30 min</p>
+                    <div class="destination-price-row">
+                        <span class="destination-price">€53</span>
+                        <span class="destination-price-note">Sedan (1-4 pax)</span>
+                    </div>
+                    <a href="#reservation" class="destination-book-btn" onclick="prefillDestination('Fuengirola', 53)">Book Now →</a>
+                </div>
+            </div>
+            
+            <!-- Destination 4: Benalmádena -->
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="/images/benalmadena.jpg" alt="Benalmádena" loading="lazy">
+                    <div class="destination-price-badge">€48</div>
+                </div>
+                <div class="destination-content">
+                    <h3 data-i18n="destinations.benalmadena">Benalmádena</h3>
+                    <p class="destination-route">Malaga Airport → Benalmádena</p>
+                    <p class="destination-time"><i class="far fa-clock"></i> 20-25 min</p>
+                    <div class="destination-price-row">
+                        <span class="destination-price">€48</span>
+                        <span class="destination-price-note">Sedan (1-4 pax)</span>
+                    </div>
+                    <a href="#reservation" class="destination-book-btn" onclick="prefillDestination('Benalmádena', 48)">Book Now →</a>
+                </div>
+            </div>
+            
+            <!-- Destination 5: Torremolinos -->
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="/images/torremolinos.jpg" alt="Torremolinos" loading="lazy">
+                    <div class="destination-price-badge">€43</div>
+                </div>
+                <div class="destination-content">
+                    <h3 data-i18n="destinations.torremolinos">Torremolinos</h3>
+                    <p class="destination-route">Malaga Airport → Torremolinos</p>
+                    <p class="destination-time"><i class="far fa-clock"></i> 15-20 min</p>
+                    <div class="destination-price-row">
+                        <span class="destination-price">€43</span>
+                        <span class="destination-price-note">Sedan (1-4 pax)</span>
+                    </div>
+                    <a href="#reservation" class="destination-book-btn" onclick="prefillDestination('Torremolinos', 43)">Book Now →</a>
+                </div>
+            </div>
+        </div>
+
+
+        
+        <div class="view-all-rates">
+            <a href="rates.html" class="view-all-btn" data-i18n="destinations.view_all">View All Destinations & Rates →</a>
+        </div>
+    </div>
+</section>
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 data-i18n="contact.title">Contact MLGtransfers.com</h2>
+            <p class="subtitle" data-i18n="contact.subtitle">
+                Premium Costa del Sol taxi service available 24/7
+            </p>
+            
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3 data-i18n="contact.phone">Phone</h3>
+                    <p data-i18n="contact.available">Available 24/7</p>
+                    <a href="tel:+34635594781">+34 635 594 781</a>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3 data-i18n="contact.whatsapp">WhatsApp</h3>
+                    <p data-i18n="contact.quick_response">Quick response</p>
+                    <a href="https://wa.me/34635594781" target="_blank">+34 635 594 781</a>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3 data-i18n="contact.email">Email</h3>
+                    <p data-i18n="contact.business_hours">24/7 support</p>
+                    <a href="mailto:info@mlgtransfers.com">info@mlgtransfers.com</a>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3 data-i18n="contact.address">Office</h3>
+                    <p data-i18n="contact.location">Málaga, Spain</p>
+                    <a href="https://maps.google.com" target="_blank" data-i18n="contact.view_map">
+                        View on Map
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="/Logo.png" alt="MLGtransfers.com">
+                        <div class="footer-logo-text">
+                            <p data-i18n="footer.tagline">Premium Taxi Service Since 2019</p>
+                        </div>
+                    </div>
+                    <p data-i18n="footer.description">
+                        Luxury vehicles · Fixed prices · Professional drivers · 24/7 service
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 data-i18n="footer.quick_links">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-i18n="menu.home">Home</a></li>
+                        <li><a href="#services" data-i18n="menu.services">Services</a></li>
+                        <li><a href="#reviews" data-i18n="menu.reviews">Reviews</a></li>
+                        <li><a href="#contact" data-i18n="menu.contact">Contact</a></li>
+                        <li><a href="#reservation" data-i18n="menu.book">Book Now</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-services">
+                    <h4 data-i18n="footer.our_services">Our Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" data-i18n="services.airport">Airport Transfers</a></li>
+                        <li><a href="#" data-i18n="services.hotel">Hotel Transfers</a></li>
+                        <li><a href="#" data-i18n="services.business">Business Travel</a></li>
+                        <li><a href="#" data-i18n="services.tour">Tourist Excursions</a></li>
+                        <li><a href="#" data-i18n="footer.corporate">Corporate Accounts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4 data-i18n="footer.contact_info">Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. del Comandante García Morato, s/n, Churriana, 29004, Málaga, Spain</p>
+                    <p><i class="fas fa-phone"></i> +34 635 594 781</p>
+                    <p><i class="fab fa-whatsapp"></i> +34 635 594 781 (WhatsApp)</p>
+                    <p><i class="fas fa-envelope"></i> info@mlgtransfers.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">
+                    © 2024 MLGtransfers.com. All rights reserved.
+                </p>
+                <p>
+                    <a href="#" data-i18n="footer.privacy">Privacy Policy</a> · 
+                    <a href="#" data-i18n="footer.terms">Terms & Conditions</a> · 
+                    <a href="#" data-i18n="footer.cookies">Cookies</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+     
+<script src="translations.js"></script>
+<script src="script.js"></script>
+    
+    <!-- Font Awesome for icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <!-- Smooth scroll polyfill for older browsers -->
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+       
+    </script>
+    <!-- =====================
+     FLOATING REVIEW BUTTON
+===================== -->
+<div class="floating-review-btn" id="floatingReviewBtn">
+    <div class="review-icon">
+        <i class="fas fa-star"></i>
+    </div>
+    <div class="review-tooltip">
+        <span data-i18n="floating.leave_review">Leave a review</span>
+        <small>⭐ Share your experience</small>
+    </div>
+</div>
+
+<!-- =====================
+     REVIEW MODAL (POPUP)
+===================== -->
+<div class="review-modal" id="reviewModal">
+    <div class="review-modal-content">
+        <span class="close-modal" id="closeReviewModal">&times;</span>
+        
+        <div class="review-form-container">
+            <h2 data-i18n="leave_review.title">Share Your Experience</h2>
+            <p class="subtitle" data-i18n="leave_review.subtitle">We value your feedback to improve our service</p>
+            
+            <form id="reviewForm">
+                <!-- Rating Stars -->
+                <div class="form-group">
+                    <label data-i18n="leave_review.rating">Your Rating *</label>
+                    <div class="rating-stars">
+                        <input type="radio" name="rating" id="modalStar5" value="5" required><label for="modalStar5" title="5 stars">★</label>
+                        <input type="radio" name="rating" id="modalStar4" value="4"><label for="modalStar4" title="4 stars">★</label>
+                        <input type="radio" name="rating" id="modalStar3" value="3"><label for="modalStar3" title="3 stars">★</label>
+                        <input type="radio" name="rating" id="modalStar2" value="2"><label for="modalStar2" title="2 stars">★</label>
+                        <input type="radio" name="rating" id="modalStar1" value="1"><label for="modalStar1" title="1 star">★</label>
+                    </div>
+                </div>
+                
+                <!-- Name -->
+                <div class="form-group">
+                    <label for="modalReviewName" data-i18n="leave_review.name">Your Name *</label>
+                    <input type="text" id="modalReviewName" class="form-control" 
+                           data-i18n-placeholder="leave_review.name_placeholder"
+                           placeholder="e.g., John Doe" required>
+                </div>
+                
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="modalReviewEmail" data-i18n="leave_review.email">Email Address *</label>
+                    <input type="email" id="modalReviewEmail" class="form-control" 
+                           data-i18n-placeholder="leave_review.email_placeholder"
+                           placeholder="e.g., john@gmail.com" required>
+                </div>
+                
+                <!-- Trip Date -->
+                <div class="form-group">
+                    <label for="modalReviewTripDate" data-i18n="leave_review.trip_date">Date of Your Trip</label>
+                    <input type="date" id="modalReviewTripDate" class="form-control">
+                </div>
+                
+                <!-- Review Text -->
+                <div class="form-group full-width">
+                    <label for="modalReviewText" data-i18n="leave_review.review">Your Review *</label>
+                    <textarea id="modalReviewText" class="form-control" rows="4"
+                              data-i18n-placeholder="leave_review.review_placeholder"
+                              placeholder="Tell us about your experience..." required></textarea>
+                </div>
+                
+                <!-- Photo Upload -->
+                <div class="form-group full-width">
+                    <label for="modalReviewPhoto" data-i18n="leave_review.photo">Add a Photo (Optional)</label>
+                    <div class="file-upload">
+                        <input type="file" id="modalReviewPhoto" accept="image/*" class="file-input">
+                        <label for="modalReviewPhoto" class="file-label">
+                            <i class="fas fa-camera"></i>
+                            <span data-i18n="leave_review.choose_photo">Choose a photo</span>
+                        </label>
+                        <div id="modalPhotoPreview" class="photo-preview"></div>
+                    </div>
+                </div>
+                
+                <!-- Consent -->
+                <div class="checkbox full-width">
+                    <input type="checkbox" id="modalReviewConsent" required>
+                    <label for="modalReviewConsent">
+                        <span data-i18n="leave_review.consent">I agree that my review can be published on the website</span>
+                    </label>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn-primary submit-review" data-i18n="leave_review.submit">
+                    <i class="fas fa-paper-plane"></i> Submit Review
+                </button>
+            </form>
+        </div>
+        
+        <!-- Success Message -->
+        <div id="modalReviewSuccess" class="review-success hidden">
+            <i class="fas fa-check-circle"></i>
+            <h3 data-i18n="leave_review.thank_you">Thank You for Your Review!</h3>
+            <p data-i18n="leave_review.review_received">Your feedback helps us improve our service. Your review will be published after moderation.</p>
+            <button class="btn-primary" onclick="closeReviewModal()" data-i18n="leave_review.close">Close</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
